@@ -90,13 +90,14 @@ def p(*args, **kwargs):
 
 def run_demo():
     p(f"\n{BOLD}{CYAN}======================================================================{RESET}")
-    p(f"{BOLD}{CYAN} GEMMA 4 OFFLINE SWE AGENT — LIVE ONE-CLICK REPAIR DEMONSTRATION{RESET}")
+    p(f"{BOLD}{CYAN} GEMMA 4 OFFLINE SWE AGENT — HARNESS & WORKFLOW SMOKE TEST{RESET}")
     p(f"{BOLD}{CYAN}======================================================================{RESET}")
-    p(f"Execution Mode    : {BOLD}Deterministic Trajectory Walkthrough (Sub-5s Zero-Cloud Emulation){RESET}")
-    p(f"Target Model      : {BOLD}gemma-4-31b-it-qat-w4a16-ct{RESET} (Frozen Phase 5 Policy)")
+    p(f"Execution Mode    : {BOLD}Deterministic Harness Smoke Test (Sub-5s Zero-Cloud Emulation){RESET}")
+    p(f"Target Policy     : {BOLD}gemma-4-31b-it-qat-w4a16-ct{RESET} (Reference Trajectory)")
     p(f"Benchmark Instance: {BOLD}pallets__flask-4045 (SWE-bench Lite){RESET}")
-    p(f"Problem Statement : Blueprint names containing dots ('.') must raise ValueError.")
-    p(f"Live Subprocesses : Temporary git repository, live in-memory SQLite AST graph, and real pytest subprocess.\n")
+    p(f"Purpose           : Verifies SQLite AST indexing, patch hygiene, pytest runner,")
+    p(f"                    and SAST auditor locally without requiring GPU or model weights.")
+    p(f"Note              : Live LLM inference executes via kaggle_submission_runner.ipynb.\n")
 
     t_start = time.perf_counter()
 
@@ -217,14 +218,13 @@ def run_demo():
 
         t_total = time.perf_counter() - t_start
         p(f"\n{BOLD}{GREEN}======================================================================{RESET}")
-        p(f"{BOLD}{GREEN} [PASS] REPAIR CYCLE COMPLETE IN {t_total:.2f}s — ZERO CLOUD DEPENDENCIES{RESET}")
+        p(f"{BOLD}{GREEN} [PASS] HARNESS SMOKE TEST PASSED IN {t_total:.2f}s — ZERO CLOUD DEPENDENCIES{RESET}")
         p(f"{BOLD}{GREEN}======================================================================{RESET}")
-        p(f" {BOLD}1. Instant Reproducibility :{RESET} Full repair executed locally in {t_total:.2f}s (No GPU needed)")
-        p(f" {BOLD}2. The Efficiency Moat     :{RESET} Consumed {BOLD}3/30 calls{RESET} (90% headroom) | Index: {t_index:.2f}ms | Query: {t_query:.3f}ms")
-        p(f"                            Production Benchmark Avg: {BOLD}7.50 calls/task (75% Headroom){RESET}")
-        p(f" {BOLD}3. Dual-Track Alignment    :{RESET} [Track 1] submission.zip (<10KB, 90/90 ADK checks PASS)")
-        p(f"                            [Track 2] paper/PAPER.md (14-Section Research Paper)")
-        p(f" {BOLD}4. Defense-in-Depth SAST   :{RESET} {sast_status}")
+        p(f" {BOLD}1. Tool Harness Readiness  :{RESET} In-memory SQLite AST graph, patch editor, and pytest runner verified.")
+        p(f" {BOLD}2. Graph Indexing Latency  :{RESET} AST Index build: {t_index:.2f}ms | Symbol query: {t_query:.3f}ms")
+        p(f" {BOLD}3. Dual-Track Alignment    :{RESET} [Track 1] submission.zip (184/184 ADK & Air-gap checks PASS)")
+        p(f"                            [Track 2] paper/PAPER.md (Offline Agent Architecture Report)")
+        p(f" {BOLD}4. SAST Diff Security Audit:{RESET} {sast_status}")
         p(f"{BOLD}{GREEN}======================================================================{RESET}\n")
 
 

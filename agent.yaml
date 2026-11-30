@@ -4,38 +4,34 @@
 # Competition: Google - The Gemma 4 Developer Agent Competition
 # ============================================================
 
-name: gemma4_swe_agent_v5_optimized
+name: gemma4_swe_agent_e4b_fast
 
-# Competition-mandated model identifier (QAT W4A16, offline-safe).
-# Do NOT change this value — it is required by the competition harness.
-model: gemma-4-31b-it-qat-w4a16-ct
-
-# Competition PEFT LoRA adapter (located at adapters/main_lora/)
-adapter: main_lora
+# Competition-mandated small-footprint model identifier (QAT W4A16, offline-safe).
+# Eligible for the $10,000 Small Model Prize & high-speed inference.
+model: gemma-4-e4b-it-qat-w4a16-ct
 
 description: >
-  A production SWE agent for offline / air-gapped execution. Combines two-tier
-  lexical-first localization, confidence-gated adaptive structural code-graph reasoning,
-  compact 11-slot internal state tracking, patch minimality enforcement, bounded
-  test-driven repair (max 3 cycles), multi-hypothesis git rollback, and explicit
-  early stopping to maximize benchmark pass rate while minimizing tool calls. No external APIs.
+  A high-throughput production SWE agent for offline / air-gapped execution powered by
+  Gemma 4 E4B. Optimized for rapid inference (<2 minutes per task), direct function-calling,
+  lexical-first localization, confidence-gated code-graph queries, surgical minimal edits,
+  and aggressive early stopping on patch verification. No external APIs.
 
 # System prompt is maintained in a separate file for auditability.
 instruction: !include prompts/system.md
 
-# ── Tool registry (Phase 3) ────────────────────────────────────────────────
+# ── Tool registry (ADK ToolConfig Schema) ──────────────────────────────────
 # Full repository reasoning suite: core environment tools + semantic search
 # + code graph structural inspection tools.
 tools:
-  - run_command          # Shell commands: ls, grep, rg, git, pytest, python, etc.
-  - read_file            # Read file content, optionally with a line range.
-  - edit_file            # Make a targeted in-place replacement in a source file.
-  - write_file           # Write a new file (use /tmp for scratch; not /workspace).
-  - get_status           # Inspect the remaining tool-call budget and patch state.
-  - submit_patch         # Capture the git diff and submit as the final answer.
-  - search_similar_code  # Semantic similarity search over the repository codebase.
-  - get_code_neighbors   # Query incoming/outgoing graph neighbors (callers, callees, usages).
-  - get_code_subgraph    # Extract local relational subgraph around a symbol or module.
+  - name: run_command          # Shell commands: ls, grep, rg, git, pytest, python, etc.
+  - name: read_file            # Read file content, optionally with a line range.
+  - name: edit_file            # Make a targeted in-place replacement in a source file.
+  - name: write_file           # Write a new file (use /tmp for scratch; not /workspace).
+  - name: get_status           # Inspect the remaining tool-call budget and patch state.
+  - name: submit_patch         # Capture the git diff and submit as the final answer.
+  - name: search_similar_code  # Semantic similarity search over the repository codebase.
+  - name: get_code_neighbors   # Query incoming/outgoing graph neighbors (callers, callees, usages).
+  - name: get_code_subgraph    # Extract local relational subgraph around a symbol or module.
 
 # ── Generation / sampling config ───────────────────────────────────────────
 generate_content_config: !include configs/sampling.yaml

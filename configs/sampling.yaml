@@ -1,7 +1,7 @@
 # ============================================================
-# Optimized Sampling Configuration (Phase 5 / v5.0 Final)
-# Harness-safe: deterministic code synthesis (temp=0.1, top_p=0.90)
+# Optimized Sampling Configuration for High-Speed SWE Agent
+# Deterministic, low-latency code synthesis (temp=0.1, top_p=0.90)
 # ============================================================
 temperature: 0.1
 top_p: 0.90
-max_output_tokens: 32768
+max_output_tokens: 2048

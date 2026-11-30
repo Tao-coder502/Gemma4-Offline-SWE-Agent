@@ -23,6 +23,7 @@ COMPONENTS = [
     # Root configs
     "agent.yaml",
     "configs/sampling.yaml",
+    "eval_config.yaml",
     
     # Prompts
     "prompts/system.md",
@@ -30,12 +31,6 @@ COMPONENTS = [
     
     # Sub-agents
     "sub_agents/code_analyzer.yaml",
-    
-    # LoRA adapters
-    "adapters/main_lora/adapter_config.json",
-    "adapters/main_lora/adapter_model.safetensors",
-    "adapters/main_lora/README.md",
-    "adapters/README.md",
     
     # Skills
     "skills/repo_navigation/SKILL.md",

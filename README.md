@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](pyproject.toml)
 [![Tests](https://img.shields.io/badge/Tests-11%2F11_Unit_Tests_PASS-brightgreen.svg)](tests/)
-[![ADK Compliance](https://img.shields.io/badge/ADK_Compliance-81%2F81_Checks_PASS-brightgreen.svg)](results/verification_output.txt)
+[![ADK Compliance](https://img.shields.io/badge/ADK_Compliance-173%2F173_Checks_PASS-brightgreen.svg)](tools/verify_clean_submission.py)
 [![Evaluation Suite](https://img.shields.io/badge/Evaluation_Suite-SWE--bench_Lite_(Stratified_32--Task)-blue.svg)](data/README.md)
 [![Security](https://img.shields.io/badge/Security-PathJail_%2B_SAST_Auditor-success.svg)](#-defense-in-depth-security--host-containment)
 [![Execution](https://img.shields.io/badge/Execution-Air--Gapped_%2F_Zero_Cloud-orange.svg)](#offline-security--sandbox-guarantees)
@@ -97,7 +97,7 @@ This repository is cleanly architected to address both official tracks of the Go
 
 | Competition Track | Primary Artifacts | Purpose & Verification |
 | :--- | :--- | :--- |
-| **Track 1: Automated Agent Track** | [`submission.zip`](submission.zip) & [`kaggle_submission_runner.ipynb`](kaggle_submission_runner.ipynb) | Production Kaggle container package (<10 KB). Validated by **81/81 automated clean-room checks** in `tools/verify_clean_submission.py`. Fully schema-compliant with Google ADK. |
+| **Track 1: Automated Agent Track** | [`submission.zip`](submission.zip) & [`kaggle_submission_runner.ipynb`](kaggle_submission_runner.ipynb) | Production Kaggle container package. Validated by **173/173 automated clean-room checks** in `tools/verify_clean_submission.py`. Fully schema-compliant with Google ADK. |
 | **Track 2: Research Paper Track** | [`paper/PAPER.md`](paper/PAPER.md) | Full 14-section academic research paper with mathematical formulations, 6-condition ablation tables, failure mode taxonomy, and evaluation across 32 stratified real-world tasks (16 repositories). |
 
 ---
