@@ -1,37 +1,42 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/google/adk-python/refs/heads/main/src/google/adk/agents/config_schemas/AgentConfig.json
 # ============================================================
-# Gemma 4 Offline SWE Agent — Production (Phase 5 / v5.0)
+# Gemma 4 Offline SWE Agent — Production (HARNESS_README Aligned)
 # Competition: Google - The Gemma 4 Developer Agent Competition
 # ============================================================
 
-name: gemma4_swe_agent_e4b_fast
+agent_class: LlmAgent
+name: gemma4_swe_agent_e4b
 
 # Competition-mandated small-footprint model identifier (QAT W4A16, offline-safe).
 # Eligible for the $10,000 Small Model Prize & high-speed inference.
 model: gemma-4-e4b-it-qat-w4a16-ct
 
 description: >
-  A high-throughput production SWE agent for offline / air-gapped execution powered by
-  Gemma 4 E4B. Optimized for rapid inference (<2 minutes per task), direct function-calling,
-  lexical-first localization, confidence-gated code-graph queries, surgical minimal edits,
-  and aggressive early stopping on patch verification. No external APIs.
+  Autonomous offline SWE agent powered by Gemma 4 E4B. Uses lexical-first
+  localization, code-graph inspection via read-only Analyzer AgentTool,
+  minimal surgical edits, targeted pytest verification, and explicit submit_patch.
 
-# System prompt is maintained in a separate file for auditability.
+# System prompt loaded via sandboxed !include
 instruction: !include prompts/system.md
 
-# ── Tool registry (ADK ToolConfig Schema) ──────────────────────────────────
-# Full repository reasoning suite: core environment tools + semantic search
-# + code graph structural inspection tools.
+# Pre-registered swegemma tools (string names) + read-only Analyzer AgentTool
 tools:
-  - name: run_command          # Shell commands: ls, grep, rg, git, pytest, python, etc.
-  - name: read_file            # Read file content, optionally with a line range.
-  - name: edit_file            # Make a targeted in-place replacement in a source file.
-  - name: write_file           # Write a new file (use /tmp for scratch; not /workspace).
-  - name: get_status           # Inspect the remaining tool-call budget and patch state.
-  - name: submit_patch         # Capture the git diff and submit as the final answer.
-  - name: search_similar_code  # Semantic similarity search over the repository codebase.
-  - name: get_code_neighbors   # Query incoming/outgoing graph neighbors (callers, callees, usages).
-  - name: get_code_subgraph    # Extract local relational subgraph around a symbol or module.
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+  - search_similar_code
+  - get_code_neighbors
+  - get_code_subgraph
+  - agent_tool:
+      config_path: sub_agents/code_analyzer.yaml
+      skip_summarization: true
 
-# ── Generation / sampling config ───────────────────────────────────────────
+# ADK Skill directories
+skills:
+  - skills/repo_navigation
+
+# Generation / sampling config (vLLM-compatible with thinking_budget)
 generate_content_config: !include configs/sampling.yaml

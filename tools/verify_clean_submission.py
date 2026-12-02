@@ -149,7 +149,7 @@ class CleanVerificationSuite:
         for req in ("name:", "model:", "description:", "instruction:", "tools:", "generate_content_config:"):
             self.check(req in raw_yaml, f"Required field '{req[:-1]}' present in agent.yaml")
 
-        for forb in ("adapters:", "lora:", "agent_fn:", "agent_class:"):
+        for forb in ("adapters:", "lora:", "agent_fn:"):
             self.check(forb not in raw_yaml, f"Forbidden field '{forb[:-1]}' strictly absent from agent.yaml")
 
     def verify_model_consistency(self) -> None:
@@ -267,19 +267,22 @@ class CleanVerificationSuite:
             prompt = zf.read("prompts/system.md").decode("utf-8")
 
         self.check("tool" in prompt.lower(), "Direct tool-calling protocol active")
-        self.check("early stopping" in prompt.lower() or "immediate" in prompt.lower(), "Explicit fast early stopping defined")
+        self.check("final" in prompt.lower() or "submit_patch" in prompt.lower(), "Explicit terminal action defined")
         self.check("submit_patch" in prompt, "Terminal action 'submit_patch' defined")
 
     def verify_budget_and_generation_config(self) -> None:
         print("\n12. Generation Hyperparameters & Runtime Budget Compliance:")
         with zipfile.ZipFile(self.zip_path, "r") as zf:
             sampling_text = zf.read("configs/sampling.yaml").decode("utf-8")
+            eval_text = zf.read("eval_config.yaml").decode("utf-8")
 
-        self.check("temperature: 0.1" in sampling_text, "Sampling temperature is set to frozen 0.1")
-        self.check("top_p: 0.90" in sampling_text or "top_p: 0.9" in sampling_text, "Sampling top_p is set to frozen 0.90")
+        self.check("temperature: 1.0" in sampling_text, "Sampling temperature is set to Gemma 4 standard 1.0")
+        self.check("top_p: 0.95" in sampling_text, "Sampling top_p is set to Gemma 4 standard 0.95")
+        self.check("thinking_budget: 4096" in sampling_text, "thinking_budget set to 4096 per HARNESS_README.md")
+        self.check("evaluation:" in eval_text and "max_time_minutes:" in eval_text, "eval_config.yaml uses swegemma evaluation: schema")
         max_tokens_line = next((line for line in sampling_text.splitlines() if "max_output_tokens:" in line), "")
         max_tokens = int(max_tokens_line.split(":", 1)[1].strip()) if max_tokens_line else 0
-        self.check(0 < max_tokens <= 32768, f"max_output_tokens within allowable limit ({max_tokens} <= 32768)")
+        self.check(4096 < max_tokens <= 32768, f"max_output_tokens accommodates thinking + output ({max_tokens} <= 32768)")
 
 
 def main() -> None:

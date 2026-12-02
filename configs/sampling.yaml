@@ -1,7 +1,11 @@
 # ============================================================
-# Optimized Sampling Configuration for High-Speed SWE Agent
-# Deterministic, low-latency code synthesis (temp=0.1, top_p=0.90)
+# Sampling Configuration for Gemma 4 SWE Agent
+# Aligned with HARNESS_README.md Section 2.4 & 10.1 (4x L4 vLLM)
 # ============================================================
-temperature: 0.1
-top_p: 0.90
-max_output_tokens: 2048
+temperature: 1.0
+top_p: 0.95
+top_k: 64
+max_output_tokens: 16384
+thinking_config:
+  thinking_budget: 4096
+  include_thoughts: true

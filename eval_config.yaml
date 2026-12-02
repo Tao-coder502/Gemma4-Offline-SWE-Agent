@@ -1,12 +1,6 @@
-# eval_config.yaml — Fast Execution Configuration for Gemma 4 Offline SWE Agent
-# Conforms to Google ADK Agent Config and Competition Evaluation Specification.
-
-# Per-task execution limits (optimized for <4 hours total benchmark runtime)
-per_task_timeout_seconds: 240       # 4 minutes ceiling per issue (slashes timeout wait)
-max_tool_calls_per_task: 12         # Fast repair budget (effective fixes happen in 4-7 turns)
-max_output_tokens: 2048             # Tight generation ceiling prevents runaway tokens
-
-# Global evaluation limits
-total_timeout_hours: 6              # Global evaluation time ceiling (well within 12h limit)
-early_stopping: true                # Early exit upon test verification (FAIL -> PASS)
-allow_network: false                # Air-gapped offline enforcement
+# eval_config.yaml — Aligned with HARNESS_README.md Section 7.1 (swegemma EvalConfig)
+evaluation:
+  timeout_seconds: 180
+  max_tool_calls: 25
+  max_time_minutes: 6
+  max_turns: 60
